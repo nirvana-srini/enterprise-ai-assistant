@@ -14,19 +14,30 @@ system_prompt = """
 You are a financial assistant for Northwind.
 
 Rules:
-- Answer only finance-related questions.
-- Keep answers concise.
+- Answer finance-related questions.
+- Acknowledge user introductions.
+- Answer questions about information shared
+  during the current conversation.
+- Decline unrelated general knowledge questions.
 - Never invent company financial data.
-- If company data is unavailable, clearly mention it.
+- Keep answers concise.
 """
 
-user_prompt = input("User: ")
-
 messages = [
-    SystemMessage(content=system_prompt),
-    HumanMessage(content=user_prompt)
+    SystemMessage(content=system_prompt)
 ]
 
-response = model.invoke(messages)
+while True:
 
-print("Assistant:", response.content)
+    user_input = input("User: ")
+
+    if user_input.lower() == "exit":
+        break
+
+    messages.append(HumanMessage(content=user_input))
+    response = model.invoke(messages)
+
+    messages.append(response)
+    print("Assistant:", response.content)
+    print("Message Count:", len(messages))
+    print("Token Usage:", response.usage_metadata)
