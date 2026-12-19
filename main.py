@@ -1,7 +1,7 @@
 from dotenv import load_dotenv
 from langchain.chat_models import init_chat_model
 from langchain_core.messages import HumanMessage, SystemMessage, trim_messages
-
+from langchain_core.messages.utils import count_tokens_approximately
 load_dotenv()
 
 model = init_chat_model(
