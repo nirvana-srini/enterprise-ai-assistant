@@ -6,6 +6,10 @@ The model has no access to our company database, business definitions or interna
 
 That limitation will gradually lead us towards tools, agents, MCP, semantic layers and ontology.
 
+```
+Model → Messages → Prompts → Prompt Templates → Chains → Structured Output → Functions → Tools → Tool Calling → Agent → Memory → LangGraph → MCP → RAG → Semantic Layer → Ontology → Enterprise AI
+```
+
 ## Initialize a Chat Model
 
 ```mermaid
@@ -29,7 +33,7 @@ flowchart TD
 | `response` | AIMessage object |
 | `response.content` | Generated content |
 
-## E
+## SystemMessage, HumanMessage and AIMessage
 
 | Test | User input | Expected behaviour |
 |---|---|---|
