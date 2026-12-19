@@ -35,6 +35,14 @@ flowchart TD
 
 ## SystemMessage, HumanMessage and AIMessage
 
+| Message | Role | Purpose |
+|---|---|---|
+| `SystemMessage` | system | Defines behaviour and instructions |
+| `HumanMessage` | user | Represents user input |
+| `AIMessage` | assistant | Represents model response |
+| `ToolMessage` | tool | Represents tool execution results |
+
+### Test user prompt and response
 | Test | User input | Expected behaviour |
 |---|---|---|
 | 1 | What is revenue? | Explain revenue |
