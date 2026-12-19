@@ -284,3 +284,71 @@ We maintain two separate concepts.
 | `trimmed_messages` | Limited context supplied to the LLM |
 
 The original history remains available in application memory. Only the model input is reduced.
+
+## Conversation Summarization
+
+### Concept
+
+Conversation summarization is a technique that uses an LLM to summarize older messages instead of completely discarding them during history trimming.
+
+The generated summary is passed alongside recent messages in subsequent LLM invocations.
+
+### Architecture
+
+```mermaid
+flowchart TD
+    A[Conversation History] --> B{Token Budget Exceeded?}
+    B -->|No| F[Invoke LLM]
+    B -->|Yes| C[Separate Older Messages]
+    C --> D[Summarize Using LLM]
+    D --> E[Summary + Recent Messages]
+    E --> F
+    F --> G[AI Response]
+```
+
+### Types of Summarization
+
+- **Full Summarization:** Summarize the entire conversation.
+- **Rolling Summarization:** Update the existing summary with newly removed messages.
+- **Hybrid Memory:** Maintain a running summary alongside recent messages.
+
+### Comparison
+
+| Feature | Sliding Window | Token Trimming | Summarization |
+|---|---|---|---|
+| Restriction | Message count | Token count | Compressed history |
+| Preserves older facts | No guarantee | No guarantee | Partially |
+| Additional LLM call | No | No | Yes |
+| Additional cost | No | No | Yes |
+| Information loss | Possible | Possible | Possible |
+
+### Key Takeaway
+
+Summarization helps preserve important historical information while reducing token consumption. However, it introduces additional LLM calls, latency, cost, and potential information loss.
+
+## 🧠 Checkpoint
+
+Suppose we already have a summary of 100 messages and receive another 20 messages.
+
+**What is the more efficient approach?**
+
+- **A.** Summarize all 120 original messages again.
+- **B.** Combine the previous summary with the new messages and generate an updated summary.
+- **C.** Delete the previous summary and retain only the new messages.
+
+<details>
+<summary>💡 Click to reveal the answer</summary>
+
+**Correct Answer: B**
+
+This is called **Rolling Summarization**.
+
+Instead of repeatedly processing the entire conversation, we combine the existing summary with newly removed messages to generate an updated summary.
+
+</details>
+
+| Technique | What happens to older messages? |
+|---|---|
+| Sliding Window | Excluded by message count |
+| Token Trimming | Excluded by token budget |
+| Rolling Summarization | Compressed into updated notes |
