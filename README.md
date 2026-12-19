@@ -35,6 +35,8 @@ flowchart TD
 
 ## SystemMessage, HumanMessage and AIMessage
 
+System instructions guide model behaviour, but compliance is not guaranteed. We'll implement stronger guardrails later.
+
 | Message | Role | Purpose |
 |---|---|---|
 | `SystemMessage` | system | Defines behaviour and instructions |
