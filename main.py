@@ -14,3 +14,9 @@ model = init_chat_model(
 response = model.invoke("What is revenue?")
 
 print(response.content)
+print(type(model))
+print(type(response))
+print(response)
+print(response.content)
+print(response.response_metadata)
+print(response.usage_metadata)
