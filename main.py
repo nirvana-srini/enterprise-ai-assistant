@@ -1,6 +1,6 @@
 from dotenv import load_dotenv
 from langchain.chat_models import init_chat_model
-from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_core.messages import HumanMessage, SystemMessage, trim_messages
 
 load_dotenv()
 
@@ -35,9 +35,28 @@ while True:
         break
 
     messages.append(HumanMessage(content=user_input))
-    response = model.invoke(messages)
+
+    trimmed_messages = trim_messages(
+        messages,
+        max_tokens=6, 
+        strategy="last",
+        token_counter=len,#counts messages regardless of their individual token sizes.
+        include_system=True,
+        start_on="human",
+        allow_partial=False
+    )
+
+    print("\n--- Conversation History ---")
+    print("Original:", len(messages))
+    print("Trimmed :", len(trimmed_messages))
+
+    for message in trimmed_messages:
+        print(message.type, ":", message.content)
+
+    response = model.invoke(trimmed_messages)
 
     messages.append(response)
-    print("Assistant:", response.content)
-    print("Message Count:", len(messages))
+
+    print("\nAssistant:", response.content)
     print("Token Usage:", response.usage_metadata)
+    print("-" * 50)

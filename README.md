@@ -227,3 +227,60 @@ $100,000 – $60,000 = **$40,000**.
 **User:**
 
 </details>
+
+## Tokens and Context Window
+
+A Generative AI (Gen AI) model is an AI model that learns patterns from existing data and generates new content such as text, images, audio, or code based on user prompts.
+
+A model is a trained computer program that learns patterns from data and uses that learning to make predictions, decisions, or generate outputs.
+
+### What is a Token
+Token is basic unit of text processed by an LLM.
+It can represent a word, part of word, a puntuation or number.
+For example, the actual tokenization of:
+```text
+What is revenue?
+```
+```python
+["what", "is", "revenue", "?"]
+```
+Actual tokenization depends on the model's tokenizer.
+
+### What is a Context window?
+Maximum number of tokens a model can accommodate in a single request, including the generated response.
+
+It generally includes:
+- System prompt
+- Conversation history
+- Current user prompt
+- Tool definitions
+- Tool execution results
+- Retrieved documents
+- Generated response
+
+Our current application keeps appending messages indefinitely.
+
+Every invocation resends the accumulated conversation history.
+
+This creates three problems:
+- Increasing inference cost.
+- Increasing latency.
+- Eventually exceeding the context window.
+
+### Solutions we will implement
+
+| Technique | Purpose |
+|---|---|
+| Sliding Window | Keep recent messages |
+| Token-based Trimming | Keep messages within a token budget |
+| Summarization | Compress older conversations |
+| Persistent Memory | Store conversations externally |
+| Retrieval-based Memory | Retrieve relevant historical information |
+
+We maintain two separate concepts.
+| Variable | Responsibility |
+|---|---|
+| `messages` | Complete application conversation history |
+| `trimmed_messages` | Limited context supplied to the LLM |
+
+The original history remains available in application memory. Only the model input is reduced.
